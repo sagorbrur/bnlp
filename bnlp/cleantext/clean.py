@@ -56,10 +56,15 @@ def remove_emoji(text):
 def remove_number_or_digit(text, replace_with=""):
     return re.sub(constants.BANGLA_DIGIT_REGEX, replace_with, text)
 
-def remove_punctuations(text, replace_with=""):
+def remove_punctuations(text, replace_with="", keep=()):
+    """
+    Replace punctuation in ``text`` with ``replace_with``, leaving the
+    substrings in ``keep`` untouched.
+    """
     # one pass, so punctuation inside replace_with is not replaced again
-    table = str.maketrans(dict.fromkeys(corpus.punctuations, replace_with))
-    return text.translate(table)
+    keep = [token for token in keep if token]
+    pattern = "|".join(map(re.escape, [*keep, *corpus.punctuations]))
+    return re.sub(pattern, lambda m: m[0] if m[0] in keep else replace_with, text)
 
 class CleanText(object):
     def __init__(
@@ -105,14 +110,20 @@ class CleanText(object):
             text = fix_bad_unicode(text)
         if self.unicode_norm:
             text = normalize(self.unicode_norm_form, text)
-        if self.remove_punct:
-            text = remove_punctuations(text, replace_with=self.replace_with_punct)
         if self.remove_url:
             text = replace_urls(text, replace_with=self.replace_with_url)
         if self.remove_email:
             text = replace_emails(text, replace_with=self.replace_with_email)
         if self.remove_emoji:
             text = remove_emoji(text)
+        # after URLs, emails and emojis, which contain punctuation themselves
+        if self.remove_punct:
+            keep = []
+            if self.remove_url:
+                keep.append(self.replace_with_url)
+            if self.remove_email:
+                keep.append(self.replace_with_email)
+            text = remove_punctuations(text, self.replace_with_punct, keep)
         if self.remove_digits:
             text = remove_number_or_digit(text, replace_with=self.replace_with_digit)
         if self.remove_number:
