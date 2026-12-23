@@ -57,10 +57,9 @@ def remove_number_or_digit(text, replace_with=""):
     return re.sub(constants.BANGLA_DIGIT_REGEX, replace_with, text)
 
 def remove_punctuations(text, replace_with=""):
-    for punc in corpus.punctuations:
-        text = text.replace(punc, replace_with)
-    
-    return text
+    # one pass, so punctuation inside replace_with is not replaced again
+    table = str.maketrans(dict.fromkeys(corpus.punctuations, replace_with))
+    return text.translate(table)
 
 class CleanText(object):
     def __init__(
