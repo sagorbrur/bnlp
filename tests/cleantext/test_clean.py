@@ -21,6 +21,10 @@ class TestRemovePunct(unittest.TestCase):
         cleaner = CleanText(remove_emoji=True, remove_punct=True)
         self.assertEqual(cleaner("#\ufe0f\u20e3 এক"), " এক")
 
+    def test_visarga_is_kept(self):
+        cleaner = CleanText(remove_punct=True)
+        self.assertEqual(cleaner("দুঃখ।"), "দুঃখ<PUNC>")
+
 
 if __name__ == "__main__":
     unittest.main()
