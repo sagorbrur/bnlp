@@ -1,9 +1,9 @@
-# Bengali Natural Language Processing(BNLP)
+# Bengali Natural Language Processing (BNLP)
 
 [![PyPI version](https://img.shields.io/pypi/v/bnlp_toolkit)](https://pypi.org/project/bnlp-toolkit/)
 [![Downloads](https://static.pepy.tech/badge/bnlp_toolkit)](https://pepy.tech/project/bnlp_toolkit)
 
-BNLP is a natural language processing toolkit for Bengali Language. This tool will help you to **tokenize Bengali text**, **Embedding Bengali words**, **Embedding Bengali Document**, **Bengali POS Tagging**, **Bengali Name Entity Recognition**, **Bangla Text Cleaning** for Bengali NLP purposes.
+BNLP is a natural language processing toolkit for Bengali Language. This tool will help you to **tokenize Bengali text**, **Embedding Bengali words**, **Embedding Bengali Document**, **Bengali POS Tagging**, **Bengali Named Entity Recognition**, **Bangla Text Cleaning** for Bengali NLP purposes.
 
 
 ## Features
@@ -427,13 +427,13 @@ print(detector.get_language_name('en'))  # 'English'
 ```
 
 ## Documentation
-Full documentation are available [here](https://sagorbrur.github.io/bnlp/)
+Full documentation is available [here](https://sagorbrur.github.io/bnlp/)
 
 If you are using previous version of **bnlp** check the documentation [archive](https://sagorbrur.github.io/bnlp/docs/archive)
 
 ## Contributor Guide
 
-Check [CONTRIBUTING.md](https://github.com/sagorbrur/bnlp/blob/master/CONTRIBUTING.md) page for details.
+Check [CONTRIBUTING.md](https://github.com/sagorbrur/bnlp/blob/main/CONTRIBUTING.md) page for details.
 
 
 ## Thanks To
